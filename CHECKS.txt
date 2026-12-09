@@ -1,0 +1,38 @@
+CHECKS — Describe Your Cat in One Line
+Competition: u-jackxyz72-describe-your-cat-in-one-line-96d0b02e
+Account: @ronasika. Built: 2026-12-09 ~09:00 WIB, single build session.
+
+ENTRY (main.ts writes exactly this, no trailing newline):
+Taro, a tabby with a thumbprint of white on his chin, has raced to the doorbell 47 times, sits up taller for the guest, and takes full credit for whoever walks in — even the postman.
+- 182 characters, 184 bytes, 1 line, no trailing newline
+- sha256(entry.txt): 78df55bb874bf644ba40f40d7ae094ececbd8b780ecb562b7f857d406e346133
+- Gate: 1–200 chars UTF-8, not only whitespace — PASS
+
+LOCAL RUNS (Node 22.21.1, ~/workspace/makefun/_tools/node22/bin/node):
+- v1 ("Pip has raced to the doorbell 47 times..."): 2 runs, byte-identical output.
+- v2 (real revision: name Pip -> Taro after finding another entrant's title uses Pip;
+  added looks detail "thumbprint of white on his chin" for density vs the field's best):
+  2 runs, byte-identical output, sha256 78df55bb...
+- Negative tests (temp copies with altered LINE, all must exit 1 with no file):
+  v1: toolong / multiline / empty / trailing_space / nbsp — 5/5 exit 1, no file.
+
+GRADER SIMULATION (Node 22.21.1, copied binary to /tmp for user nobody):
+- Read-only copy of the repo, run as user nobody with env -i, OUTPUT_DIR to a fresh dir.
+- Run 1: exit 0, stale entry.txt overwritten, output byte-identical to local runs.
+- Run 2: exit 0, byte-identical again (deterministic), sha256 78df55bb...
+- Repo copy md5 unchanged after both runs (nothing written into the repo).
+- Code inspection: only node:fs + node:path; no fetch/socket/http/random/env except OUTPUT_DIR.
+
+DISTINCT TEXT:
+- Competition field at build time: 1,118 submissions; 36 finished entry texts fetched via
+  artifact API + all 1,118 titles checked — 0 exact duplicates; "Taro" appears in 0 titles
+  and 0 texts; doorbell / thumbprint angles absent from the field.
+- Web search for exact phrases: no match for the full line (only generic cat-doorbell
+  stories and standard "question mark tail" articles, neither is this line).
+- The line is original; it is not a house anchor/rung (those are revealed only with the
+  final kit).
+
+MOCK-JUDGE (vs the 4 strongest live entries, criteria in RULES.txt order):
+D3 (final) ties Pesto (margin 1 either way), beats Miso-drssptra (1-2), beats
+Miso-suga-makmur (1), beats Oren-ryoclouds (1-2). Record 3-0-1. No further revision:
+text lane, few rounds only.
